@@ -2,10 +2,9 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { format, parseISO } from "date-fns";
-import { getAllSlugs, getPostBySlug } from "./blog";
+import { getAllPosts, getPostMarkdown } from "./blog";
 import {
   AnalyticsData,
-  PostAnalytics,
   TagStat,
   MonthlyPostCount,
 } from "./types";
@@ -29,10 +28,16 @@ function getDraftBySlug(slug: string) {
   }
   const fileContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(fileContent);
+
+  // Ensure date is always a string (gray-matter can parse YAML dates as Date objects)
+  const dateValue = data.date instanceof Date
+    ? data.date.toISOString().split('T')[0]
+    : ((data.date as string) ?? "");
+
   return {
     slug,
     title: (data.title as string) ?? "",
-    date: (data.date as string) ?? "",
+    date: dateValue,
     author: (data.author as string) ?? "",
     tags: (data.tags as string[]) ?? [],
     content,
@@ -50,20 +55,20 @@ function countChars(content: string): number {
 }
 
 export function computeAnalytics(): AnalyticsData {
-  // Gather published posts
-  const publishedSlugs = getAllSlugs();
-  const publishedPosts = publishedSlugs
-    .map((slug) => {
-      const post = getPostBySlug(slug);
-      if (!post) return null;
+  // Gather published posts metadata
+  const publishedPostsMeta = getAllPosts();
+  const publishedPosts = publishedPostsMeta
+    .map((post) => {
+      const content = getPostMarkdown(post.slug);
+      if (!content) return null;
       return {
         slug: post.slug,
         title: post.title,
         date: post.date,
         author: post.author,
         tags: post.tags,
-        wordCount: countWords(post.content),
-        charCount: countChars(post.content),
+        wordCount: countWords(content),
+        charCount: countChars(content),
         status: "published" as const,
       };
     })

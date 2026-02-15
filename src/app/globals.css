@@ -1,9 +1,15 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -13,15 +19,60 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Code block syntax highlighting styles */
+
+/* Shiki syntax highlighting - theme-aware colors */
+pre code span {
+  color: var(--shiki-light);
+}
+
+.dark pre code span {
+  color: var(--shiki-dark);
+}
+
+/* Code block base styles */
+pre {
+  @apply overflow-x-auto bg-zinc-50 p-4 dark:bg-zinc-900;
+}
+
+code {
+  @apply text-sm font-mono;
+}
+
+/* Inline code styling */
+:not(pre) > code {
+  @apply rounded bg-zinc-100 px-1.5 py-0.5 text-sm font-mono text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200;
+}
+
+/* Code block wrapper */
+.code-block-wrapper {
+  @apply my-6;
+}
+
+/* rehype-pretty-code figure wrapper */
+figure[data-rehype-pretty-code-figure] {
+  @apply my-0;
+}
+
+/* Line highlighting for code blocks */
+.line--highlighted {
+  @apply bg-zinc-200 dark:bg-zinc-800;
+  @apply border-l-2 border-blue-500;
+  @apply pl-3;
+}
+
+/* Word highlighting for code blocks */
+.word--highlighted {
+  @apply rounded bg-blue-100 px-1 dark:bg-blue-900;
 }

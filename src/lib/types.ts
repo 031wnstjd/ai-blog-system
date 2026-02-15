@@ -7,6 +7,10 @@ export interface BlogPost {
   excerpt: string;
   coverImage?: string;
   content: string;
+  readingTime?: number;
+  series?: string;
+  seriesOrder?: number;
+  category?: string;
 }
 
 export interface BlogPostMeta {
@@ -17,6 +21,16 @@ export interface BlogPostMeta {
   tags: string[];
   excerpt: string;
   coverImage?: string;
+  readingTime?: number;
+  series?: string;
+  seriesOrder?: number;
+  category?: string;
+}
+
+export interface Heading {
+  id: string;
+  text: string;
+  level: number;
 }
 
 export interface PostAnalytics {
@@ -33,6 +47,12 @@ export interface PostAnalytics {
 export interface TagStat {
   tag: string;
   count: number;
+}
+
+export interface Series {
+  name: string;
+  count: number;
+  posts: BlogPostMeta[];
 }
 
 export interface MonthlyPostCount {
