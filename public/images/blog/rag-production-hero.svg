@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#134e4a"/>
+      <stop offset="50%" style="stop-color:#0d9488"/>
+      <stop offset="100%" style="stop-color:#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Database nodes -->
+  <rect x="200" y="150" width="160" height="100" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+  <text x="280" y="195" text-anchor="middle" font-family="system-ui" font-size="14" fill="rgba(255,255,255,0.8)">Documents</text>
+  <text x="280" y="225" text-anchor="middle" font-family="monospace" font-size="28" fill="rgba(255,255,255,0.4)">[ ]</text>
+  <!-- Arrow -->
+  <line x1="370" y1="200" x2="450" y2="200" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-dasharray="8,4"/>
+  <polygon points="450,195 465,200 450,205" fill="rgba(255,255,255,0.4)"/>
+  <!-- Vector DB -->
+  <rect x="480" y="150" width="160" height="100" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+  <text x="560" y="195" text-anchor="middle" font-family="system-ui" font-size="14" fill="rgba(255,255,255,0.8)">Vector DB</text>
+  <text x="560" y="225" text-anchor="middle" font-family="monospace" font-size="20" fill="rgba(255,255,255,0.4)">[0.82, ...]</text>
+  <!-- Arrow -->
+  <line x1="650" y1="200" x2="730" y2="200" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-dasharray="8,4"/>
+  <polygon points="730,195 745,200 730,205" fill="rgba(255,255,255,0.4)"/>
+  <!-- LLM -->
+  <rect x="760" y="150" width="160" height="100" rx="12" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <text x="840" y="195" text-anchor="middle" font-family="system-ui" font-size="14" fill="rgba(255,255,255,0.8)">LLM</text>
+  <text x="840" y="225" text-anchor="middle" font-family="system-ui" font-size="24" fill="rgba(255,255,255,0.5)">AI</text>
+  <!-- Decorative circles -->
+  <circle cx="100" cy="500" r="80" fill="rgba(255,255,255,0.04)"/>
+  <circle cx="1100" cy="100" r="120" fill="rgba(255,255,255,0.04)"/>
+  <circle cx="900" cy="500" r="50" fill="rgba(255,255,255,0.04)"/>
+  <!-- Title -->
+  <text x="600" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="42" fill="white" font-weight="bold">RAG Systems</text>
+  <text x="600" y="450" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="rgba(255,255,255,0.7)">From Prototype to Production</text>
+</svg>
